@@ -16,8 +16,8 @@ rules:
   - domain: { match: "dns.wechat.com", policy: REJECT }
   
   # 香港（2 个）
-  - ip_cidr: { match: "43.159.235.61/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "203.205.234.132/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "43.159.235.61/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "203.205.234.132/32", policy: REJECT, no_resolve: true }
 
   # 新加坡（4 个）
   #- ip_cidr: { match: "43.152.112.101/32", policy: REJECT, no_resolve: true }
@@ -30,41 +30,41 @@ rules:
   #- ip_cidr: { match: "43.130.30.240/32", policy: REJECT, no_resolve: true }
 
   # 中国（26 个）
-  - ip_cidr: { match: "39.156.140.30/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "39.156.140.47/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "39.156.140.245/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "43.137.153.151/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "43.137.159.31/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "60.28.172.100/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "61.151.231.157/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "106.39.206.21/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "106.39.206.25/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "106.39.206.70/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "111.31.201.194/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "111.31.241.76/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "111.31.241.140/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "111.206.147.156/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "111.206.147.210/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "111.206.148.27/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "116.128.177.249/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "116.130.224.150/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "116.130.224.205/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "117.185.247.73/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "123.151.48.171/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "123.151.48.193/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "123.151.48.208/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "180.153.202.85/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "183.192.196.31/32", policy: REJECT, no_resolve: true }
-  - ip_cidr: { match: "220.196.159.73/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "39.156.140.30/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "39.156.140.47/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "39.156.140.245/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "43.137.153.151/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "43.137.159.31/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "60.28.172.100/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "61.151.231.157/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "106.39.206.21/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "106.39.206.25/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "106.39.206.70/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "111.31.201.194/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "111.31.241.76/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "111.31.241.140/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "111.206.147.156/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "111.206.147.210/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "111.206.148.27/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "116.128.177.249/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "116.130.224.150/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "116.130.224.205/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "117.185.247.73/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "123.151.48.171/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "123.151.48.193/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "123.151.48.208/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "180.153.202.85/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "183.192.196.31/32", policy: REJECT, no_resolve: true }
+  #- ip_cidr: { match: "220.196.159.73/32", policy: REJECT, no_resolve: true }
 
   # 微信 HTTPDNS IPv6 节点
-  - ip_cidr6: { match: "240e:928:1400:10::25/128", policy: REJECT, no_resolve: true }
-  - ip_cidr6: { match: "2402:4e00:1900:1700:0:9554:1ad9:c3a/128", policy: REJECT, no_resolve: true }
+  #- ip_cidr6: { match: "240e:928:1400:10::25/128", policy: REJECT, no_resolve: true }
+  #- ip_cidr6: { match: "2402:4e00:1900:1700:0:9554:1ad9:c3a/128", policy: REJECT, no_resolve: true }
 
   # 微信 HTTPDNS IPv6 
-  - ip_cidr6: { match: "2402:4e00:8030:1::17/128", policy: REJECT, no_resolve: true }
-  - ip_cidr6: { match: "2408:8711:10:10::20/128", policy: REJECT, no_resolve: true }
-  - ip_cidr6: { match: "2409:8702:4860:10::4d/128", policy: REJECT, no_resolve: true }
+  #- ip_cidr6: { match: "2402:4e00:8030:1::17/128", policy: REJECT, no_resolve: true }
+  #- ip_cidr6: { match: "2408:8711:10:10::20/128", policy: REJECT, no_resolve: true }
+  #- ip_cidr6: { match: "2409:8702:4860:10::4d/128", policy: REJECT, no_resolve: true }
 
   # ==================== 3. 微信支付 DNS ====================
   #- domain: { match: "paydns.wechatpay.cn", policy: REJECT }
