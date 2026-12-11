@@ -1,6 +1,5 @@
 name: "拦截 HTTPDNS "
 icon: "shield.lefthalf.filled"
-
 rules:
   # ==================== 1. 全局关键词拦截（默认关闭） ====================
   # - domain_keyword: { match: "httpdns", policy: REJECT }
