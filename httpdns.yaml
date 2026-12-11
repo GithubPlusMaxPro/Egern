@@ -1,6 +1,4 @@
 name: "拦截 HTTPDNS "
-description: ""
-author: ""
 icon: "shield.lefthalf.filled"
 
 rules:
