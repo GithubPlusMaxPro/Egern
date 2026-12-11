@@ -16,8 +16,8 @@ rules:
   - domain: { match: "dns.wechat.com", policy: REJECT }
   
   # 香港（2 个）
-  #- ip_cidr: { match: "43.159.235.61/32", policy: REJECT, no_resolve: true }
-  #- ip_cidr: { match: "203.205.234.132/32", policy: REJECT, no_resolve: true }
+  - ip_cidr: { match: "43.159.235.61/32", policy: REJECT, no_resolve: true }
+  - ip_cidr: { match: "203.205.234.132/32", policy: REJECT, no_resolve: true }
 
   # 新加坡（4 个）
   #- ip_cidr: { match: "43.152.112.101/32", policy: REJECT, no_resolve: true }
