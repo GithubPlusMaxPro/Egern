@@ -1,0 +1,164 @@
+name: 哔哩哔哩去广告（保留直播分类）
+description: |-
+  基于可莉版调整。直播首页保留 B 站返回的全部分类、顺序及首页横幅，直播间单独过滤。
+  单独启用本模块，关闭其他哔哩哔哩去广告模块。需配置 HTTPS 解密并信任 Egern 证书。
+author: GithubPlusMaxPro
+homepage: https://github.com/GithubPlusMaxPro/Egern
+icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png
+open_url: https://apps.apple.com/app/id736536022
+# 原规则来自可莉 https://hub.kelee.one/ ，脚本来自 https://github.com/kokoryh/Script
+# 不改写直播首页 /xlive/app-interface/v2/index/feed，也不重建分类列表。
+compat_arguments:
+  showUpList: 'true'
+compat_arguments_desc: |-
+  showUpList 控制动态页最常访问列表，true 始终显示，false 隐藏，auto 按直播状态显示。
+
+rules:
+  - domain: { match: api.biliapi.com, policy: REJECT }
+  - domain: { match: app.biliapi.com, policy: REJECT }
+  - domain: { match: api.biliapi.net, policy: REJECT }
+  - domain: { match: app.biliapi.net, policy: REJECT }
+  - and:
+      match:
+        - domain_suffix: { match: chat.bilibili.com }
+        - or:
+            match:
+              - domain_keyword: { match: stun }
+              - domain_keyword: { match: tracker }
+              - domain_keyword: { match: p2p }
+      policy: REJECT
+
+body_rewrites:
+  - response_jq:
+      match: '(?i)^https://api\.bilibili\.com/x/pd-proxy/tracker\?'
+      filter: |-
+        if (.data | type) == "object" or (.data | type) == "array" then .data[][]?="stun.chat.bilibili.com:3478" else . end
+  - response_jq:
+      match: '(?i)^https://app\.bilibili\.com/x/v2/splash/(show|event/list2)\?'
+      filter: |-
+        if (.data | type) == "object" then .data |= with_entries(if .key | IN("show", "event_list") then .value = [] else . end) else . end
+  - response_jq:
+      match: '(?i)^https://app\.bilibili\.com/x/v2/feed/index\?'
+      filter: |-
+        if .data.items then .data.items |= map(select((.banner_item == null) and (.ad_info == null) and (.card_goto == "av") and (.card_type | IN("small_cover_v2", "large_cover_single_v9", "large_cover_v1")))) end
+  - response_jq:
+      match: '(?i)^https://api\.bilibili\.com/pgc/view/v2/app/season\?'
+      filter: |-
+        del(.data.payment)
+  - response_jq:
+      match: '(?i)^https://api\.bilibili\.com/pgc/page/channel\?'
+      filter: |-
+        if (.data.modules | type) == "array" then
+          .data.modules |= map(select(.type != "TIP") |
+            if .type == "BANNER" and (.module_data.items | type) == "array" then
+              .module_data.items |= map(select(((.url // "") | startswith("https://www.bilibili.com/blackboard/era/")) | not))
+            else . end)
+        else . end
+  - response_jq:
+      match: '(?i)^https://app\.bilibili\.com/x/v2/feed/index/story\?'
+      filter: |-
+        if .data.items then .data.items |= map(select((.ad_info == null) and (.card_goto | IN("vertical_ad_av", "vertical_ad_live", "vertical_ad_picture") | not)) | del(.story_cart_icon, .free_flow_toast, .image_infos, .course_info, .game_info)) end
+  - response_jq:
+      match: '(?i)^https://api\.live\.bilibili\.com/xlive/open-interface/v2/tracker/conf\?'
+      filter: |-
+        .data.domains=["wss://tracker.chat.bilibili.com"]
+  - response_jq:
+      match: '(?i)^https://app\.bilibili\.com/x/resource/show/skin\?'
+      filter: |-
+        delpaths([["data","common_equip"]])
+  # 仅处理进入直播间后的响应。分类栏和分区列表不经过此规则。
+  - response_jq:
+      match: '(?i)^https://api\.live\.bilibili\.com/xlive/app-room/v1/index/getInfoBy(?:Room|User)(?:\?|$)'
+      filter: |-
+        if (.data | type) == "object" then
+          .data |= (
+            del(.play_together_info, .play_together_info_v2, .activity_banner_info)
+            | if (.new_tab_info.outer_list | type) == "array" then
+                .new_tab_info.outer_list |= map(select(.biz_id != 33))
+              else . end
+            | if has("show_reserve_status") then .show_reserve_status = false else . end
+            | if .reserve_info.show_reserve_status then .reserve_info.show_reserve_status = false else . end
+            | if .shopping_info.is_show then .shopping_info.is_show = 0 else . end
+          )
+        else . end
+  - response_jq:
+      match: '(?i)^https://app\.bilibili\.com/x/v2/account/mine(?:/ipad)?(?:\?|$)'
+      filter: |-
+        if (.data | type) == "object" then
+          del(.data.answer, .data.live_tip, .data.vip_section, .data.vip_section_v2)
+        else . end
+
+map_locals:
+  - match: '(?i)^https://app\.bilibili\.com/x/v2/splash/list\?'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":0,"message":"OK","ttl":1,"data":{"max_time":0,"min_interval":31536000,"pull_interval":31536000,"keep_ids":[],"show":[],"list":[{}],"splash_request_id":""}}'
+  - match: '(?i)^https://api\.bilibili\.com/pgc/activity/deliver/material/receive\?'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}'
+  - match: '(?i)^https://ap[ip]\.bilibili\.com/x/(resource/(top/activity|patch/tab(/v2)?)|v2/search/square|vip/ads/materials)\?'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{"code":-404,"message":"-404","ttl":1,"data":null}'
+  - match: '(?i)^https://line3-h5-mobile-api\.biligame\.com/game/live/large_card_material\?'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{}'
+  - match: '(?i)^https://api\.live\.bilibili\.com/xlive/e-commerce-interface/v1/ecommerce-user/get_shopping_info\?'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{}'
+  - match: '(?i)^https://grpc\.biliapi\.net/bilibili\.app\.interface\.v1\.Teenagers/ModeStatus$'
+    status_code: 200
+    headers:
+      Content-Type: application/grpc
+      grpc-status: '0'
+    binary: true
+    body: 'AAAAABMKEQgCEgl0ZWVuYWdlcnMgAioA'
+  - match: '(?i)^https://grpc\.biliapi\.net/bilibili\.app\.interface\.v1\.Search/DefaultWords$'
+    status_code: 200
+    headers:
+      Content-Type: application/grpc
+      grpc-status: '0'
+    binary: true
+    body: 'AAAAACEaHeaQnOe0ouinhumikeOAgeeVquWJp+aIlnVw5Li7KAE='
+  - match: '(?i)^https://grpc\.biliapi\.net/bilibili\.app\.(view\.v1\.View/TFInfo|viewunite\.v1\.View/(PlayPause|ViewEndPage))$'
+    status_code: 200
+    headers:
+      Content-Type: application/grpc
+      grpc-status: '0'
+    binary: true
+    body: 'AAAAAAA='
+
+scriptings:
+  - http_response:
+      name: 首页导航
+      match: '(?i)^https://app\.bilibili\.com/x/resource/show/tab/v2(?:\?|$)'
+      script_url: https://raw.githubusercontent.com/kokoryh/Script/d8afcfab97fbfb3d017cfdc759ac7c9c8d784b0d/js/bilibili.json.js
+      body_required: true
+      timeout: 10
+  - http_response:
+      name: 视频、动态、搜索、评论与弹幕去广告
+      match: '(?i)^https://(?:grpc\.biliapi\.net|app\.bilibili\.com)/bilibili\.(?:app\.(?:show\.v1\.Popular/Index|dynamic\.v2\.Dynamic/DynAll|view\.v1\.View/(?:View|ViewProgress)|viewunite\.v1\.View/(?:View|ViewProgress|RelatesFeed)|playurl\.v1\.PlayURL/PlayView|playerunite\.v1\.Player/PlayViewUnite)|polymer\.app\.search\.v1\.Search/SearchAll|community\.service\.dm\.v1\.DM/DmView|main\.community\.reply\.v1\.Reply/MainList)$'
+      script_url: https://raw.githubusercontent.com/kokoryh/Script/d8afcfab97fbfb3d017cfdc759ac7c9c8d784b0d/js/bilibili.protobuf.js
+      env:
+        _compat.$argument: '{"showUpList":"{{{showUpList}}}"}'
+        _compat.$argument_json: '1'
+      body_required: true
+      binary_body: true
+      timeout: 20
+
+mitm:
+  hostnames:
+    includes:
+      - grpc.biliapi.net
+      - app.bilibili.com
+      - api.bilibili.com
+      - api.live.bilibili.com
+      - line3-h5-mobile-api.biligame.com
