@@ -125,8 +125,6 @@ def convert(text):
     result = []
     inserted = False
     for line in body.splitlines():
-        if line.startswith("#!name=") and "模板参数版" not in line:
-            line = line.rstrip() + "（Egern模板参数版）"
         result.append(line)
         if not inserted and line.startswith("#!author="):
             result += [decl, desc_line]
