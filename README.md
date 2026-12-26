@@ -16,5 +16,6 @@
 - `modules/` — 模块
 - `scripts/` — 转换脚本
 - `upstream/` — 上游原插件
+- `plugins/` — Loon 插件
+- `config/` — 配置
 - `icon/` — 图标
-- `httpdns.yaml` — 配置
