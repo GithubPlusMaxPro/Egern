@@ -17,5 +17,4 @@
 - `modules/` — 模块
 - `scripts/` — 转换脚本
 - `upstream/` — 上游原插件
-- `plugins/` — Loon 插件
 - `icon/` — 图标
